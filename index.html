@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Yandın!</title>
+<meta name="claude:search" content="Türkçe iki kişilik harf oyunu. Rastgele bir harf çekilir; bir oyuncu soru sorar, diğeri yalnızca o harfle başlayan cevaplar verir. Evet, hayır, ııı demek ve yanlış cevap yakar. Süre, yanan bir kibrit olarak görünür; puan ve tur sayacı var. Mavi zemin, turuncu alev, kibrit karakterler. Evet hayır yasak, tek harfle cevap, kelime oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="İki kişilik, tek telefonla oynanan harf oyunu"><meta name="theme-color" content="#2148d8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yandın!"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Dela Gothic One";font-weight:400;font-display:swap;src:url(fonts/dela-gothic-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Dela Gothic One";font-weight:400;font-display:swap;src:url(fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Rubik";font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Rubik";font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Rubik";font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Rubik";font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+:root{color-scheme:light;--bg:#2148d8;--deep:#1533a3;--paper:#fff;--ink:#141a33;--fire:#ff4b1f;--glow:#ffd23e;--wood:#f3c98b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a37a6;--deep:#10246f}}
+:root[data-theme=dark]{--bg:#1a37a6;--deep:#10246f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+body.burn{background:#d9330b;--deep:#a32002}
+main{max-width:520px;min-height:100%;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1,h2,.big{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:42px}h2{font-size:28px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--deep);color:#fff;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.go{background:var(--glow);color:var(--ink);font-size:20px;min-height:64px}
+.go:active{transform:scale(.98)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stage{margin:0 -16px;background:var(--deep);padding:14px 16px 0}.stage svg{display:block;width:100%;max-height:250px}
+label{display:block;font-weight:500}
+input{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:8px 14px;font-size:18px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:44px;font-weight:500;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.how{margin:0;padding:0 0 0 20px;display:grid;gap:6px;font-size:16px}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.score button,.link{min-height:44px;font-size:15px}
+.link{background:none;text-decoration:underline;font-weight:500}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+.mid svg{width:46%;max-height:210px;margin:0 auto}
+.letter{font-size:min(56vw,250px);line-height:1;color:var(--glow)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.head .big{font-size:104px;line-height:1;color:var(--glow)}
+.head div:last-child{text-align:right}.head .n{font-size:40px}
+.q{background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 20px;flex:1;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.q p:first-child{font-size:clamp(24px,7vw,31px);font-weight:700;line-height:1.2;text-wrap:balance}
+.q small{font-size:15px}
+.match{position:relative;height:44px;margin-right:14px}
+.match i{position:absolute;top:18px;height:10px;border-radius:3px}
+.match .c{left:0;right:0;background:var(--deep)}.match .w{left:0;width:100%;background:var(--wood)}
+.match svg{position:absolute;width:34px;top:-6px;margin-left:-17px;left:100%}
+.bad{background:var(--fire);color:#1b0700}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:10px}.win div{background:var(--deep);border-radius:16px;padding:14px;overflow-wrap:anywhere}.win .big{font-size:50px;padding:0;background:none}
+.win .lead{background:var(--glow);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.pop{animation:p .3s ease-out}@keyframes p{from{transform:scale(.9)}}.fl{animation:f .5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes f{to{transform:scale(.9,1.1) skewX(4deg)}}}
+</style></head><body><main id="app"></main>
+<script>
+{
+// Cevabı serbest sorular
+const OPEN=`Adın ne?|Nerede yaşamak istersin?|Dün akşam ne yedin?|Kahvaltıda ne istersin?|En sevdiğin hayvan hangisi?|Çantanda ne var?|Bana ne hediye alacaksın?|Tatile nereye gidelim?|Hangi mesleği yapmak isterdin?|En sevdiğin renk ne?|En yakın arkadaşının adı ne?|Buzdolabında ne kaldı?|Şu an ne düşünüyorsun?|Neyden korkarsın?|Beni tek kelimeyle anlat.|Kendini tek kelimeyle anlat.|Issız adaya ne götürürsün?|En son neyi kaybettin?|Hangi şarkıcıyı dinlersin?|Hangi filmi izleyelim?|Hangi ünlüyle yemek yerdin?|Ne içersin?|Tatlı olarak ne alırsın?|En sevdiğin meyve hangisi?|Pizzanın üstüne ne koyalım?|Kedine ne isim verirdin?|Köpeğine ne isim verirdin?|Teknemizin adı ne olsun?|Hangi ülkeye taşınalım?|Hangi şehirde doğdun?|Bugün ne giydin?|Üstüne ne giyeceksin?|Hangi sporu yaparsın?|Hangi müzik aletini çalarsın?|Evde en çok neyi kullanırsın?|Yatağının altında ne var?|Rüyanda ne gördün?|Piyangoyu kazansan ilk ne alırsın?|Marketten ne alalım?|Hangi kokuyu seversin?|Neye alerjin var?|Seni en çok ne sinirlendirir?|Seni en çok ne güldürür?|En kötü huyun ne?|En iyi huyun ne?|Süper gücün ne olsun?|Hangi hayvana dönüşmek isterdin?|Hangi çizgi film kahramanısın?|Çocukken ne olmak istiyordun?|Okulda en sevdiğin ders neydi?|Komşunun adı ne?|Patronun nasıl biri?|Bu gece ne yapalım?|Yılbaşında ne yiyelim?|Yeni yıldan ne istiyorsun?|Hangi arabayı alalım?|Neyi asla yemezsin?|Neyi asla ödünç vermezsin?|Banyoda ne unuttun?|Telefonla en son kimi aradın?|Kime mesaj atıyorsun?|Kimi kıskanıyorsun?|Kiminle dans etmek istersin?|Düğüne kimi çağırmayalım?|Sırrını kime söyledin?|Suçu kimin üstüne atalım?|Cebinden ne çıktı?|Bu koku ne?|Duvara ne asalım?|Bahçeye ne dikelim?|Hangi çiçeği seversin?|Hangi sebzeden nefret edersin?|Çorbaya ne düştü?|Pastanın üstüne ne yazalım?|Çayın yanına ne alırsın?|Beni neyle kandırabilirsin?|Uzaya giderken yanına ne alırsın?|Gemi batıyor, ilk neyi kurtarırsın?|Müzeden ne çalardın?|Hırsız evden ne aldı?|Kapıda kim var?|Hava bugün nasıl?|Nasıl hissediyorsun?|Yemek nasıl olmuş?|Saçım nasıl olmuş?|Dün gece neredeydin?|Anahtarı nereye koydun?|Nereye saklanırsın?|İlk buluşmada nereye gidilir?|Hangi tarihi kişiyle tanışmak isterdin?|Hangi kitabı okuyorsun?|Oyuncak kutunda ne vardı?|Annen sana ne diye seslenir?|Bana yeni bir lakap bul.|Aşkı tek kelimeyle anlat.|Uykudan önce ne yaparsın?|Neyi çok pahalı buluyorsun?|Neyin koleksiyonunu yaparsın?|Hangi eşya sana benziyor?|Sabah ilk ne yaparsın?|Pazar günü ne yapalım?|Robotun olsa ne yaptırırdın?|Denizden ne çıktı?|Dolapta ne saklıyorsun?`.split('|');
+// "Evet" ya da "hayır" dedirtmeye çalışan sorular
+const TRAP=`Acıktın mı?|Uykun var mı?|Hazır mısın?|Emin misin?|Bu oyunu daha önce oynadın mı?|Zorlanıyor musun?|Beni seviyor musun?|Bana kızdın mı?|Az önce “evet” mi dedin?|Az önce “hayır” mı dedin?|Yoruldun mu?|Kahve içer misin?|Üşüdün mü?|Kazanacağını mı sanıyorsun?|Bana bakıyor musun?|Harfi unuttun mu?|Pes ediyor musun?|Bir ipucu ister misin?|Telefonun mu çaldı?|Dün beni aradın mı?|Yalan söylediğin oldu mu?|Uçaktan korkar mısın?|Horluyor musun?|Diyet yapıyor musun?|Bugün duş aldın mı?|Dişini fırçaladın mı?|Beni hiç kandırdın mı?|Hediyemi aldın mı?|Mesajımı gördün mü?|Ocağı kapattın mı?|Kapıyı kilitledin mi?|Araba kullanabiliyor musun?|Sence ben komik miyim?|Sence ben haklı mıyım?|Bulaşıkları yıkar mısın?|Bir daha oynayalım mı?|Müziği açayım mı?|Denize girer misin?|Yılandan korkar mısın?|Hiç âşık oldun mu?|Şarkı söyler misin?|Beni özledin mi?|Para biriktiriyor musun?|Bu gece dışarı çıkalım mı?|Çok mu kolay geldi?|Süre yetiyor mu?|Bu soruyu daha önce sordum mu?|Gözlerini kapatır mısın?|Bana borç verir misin?|Ünlü olmak ister misin?|Türkiye’nin başkenti İstanbul mu?|İki kere iki beş mi eder?|Balıklar uçar mı?|Ay peynirden mi yapılmış?|Şu an oturuyor musun?|Adın Mahmut mu?|Sırrımı birine söyledin mi?|Son dilimi sen mi yedin?|Erken kalkmayı sever misin?|Bu cevabı önceden mi düşündün?`.split('|');
+const EASY=[...'ABCDEGHKMPSTY'],ALL=[...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'];
+const MAX=15,KEY='yandin1',app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={v:'home',names:['',''],lvl:0,sec:7,rounds:3,snd:1,pts:[0,0],t:0,first:0,on:0,L:'',k:0,ph:'ask',q:'',trap:0,why:'',usedQ:[],usedL:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const rnd=a=>a[Math.random()*a.length|0];
+const pick=(all,used)=>{let f=all.filter(x=>!used.includes(x));if(!f.length){f=all.filter(x=>x!==used.at(-1));for(const x of all){const i=used.indexOf(x);if(i>=0)used.splice(i,1)}}const x=rnd(f);used.push(x);return x};
+const ans=()=>(S.first+S.t)%2,ask=()=>1-ans();
+const draw1=()=>{S.L=pick(S.lvl?ALL:EASY,S.usedL)};
+const newQ=()=>{S.trap=Math.random()<.35?1:0;S.q=pick(S.trap?TRAP:OPEN,S.usedQ);S.ph=S.sec?'ask':'ans'};
+// ses
+let ac;const beep=(f,d,type='square',end=f)=>{if(!S.snd)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}};
+// çizimler
+const flame=`<g class="fl"><path d="M0 0q-30-4-28-32 1-16 14-26 0 10 6 12 0-26 20-40-4 20 10 32 12 12 8 30-4 22-30 24z" fill="#ff4b1f"/><path d="M1-3q-15-3-14-18 2-10 10-16 2 8 6 8 4-6 4-12 12 12 10 24-3 13-16 14z" fill="#ffd23e"/></g>`;
+const stick=(x,lit,mood)=>`<g transform="translate(${x} 0)"><path d="M-15 130h30v112h-30z" fill="#f3c98b"/><path d="M5 130h10v112H5z" fill="#d9a565"/>${lit?`<g transform="translate(0 72)">${flame}</g>`:''}<ellipse cx="0" cy="102" rx="35" ry="41" fill="${lit?'#3a1a14':'#e23a17'}"/><path d="M14 66q22 12 21 36 0 30-24 39 14-36 3-75z" fill="#0003"/><circle cx="-13" cy="96" r="9" fill="#fff"/><circle cx="13" cy="96" r="9" fill="#fff"/><circle cx="${mood?-13:-9}" cy="${mood?93:97}" r="4.5" fill="#141a33"/><circle cx="${mood?13:17}" cy="${mood?93:97}" r="4.5" fill="#141a33"/>${mood?`<path d="M-13 122q4-7 9 0t9 0 8-1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`:`<path d="M-9 116q10 12 20 0z" fill="#fff"/>`}<path d="${mood?'M-15 160q-28-4-20-34M15 160q28-4 20-34':'M-15 164q-26 8-22 30M15 164q34 0 40-26'}" fill="none" stroke="#f3c98b" stroke-width="7" stroke-linecap="round"/></g>`;
+const hero=()=>`<svg viewBox="0 -14 400 250" role="img" aria-label="Bir kibrit soru soruyor, alev almış öteki kibrit cevap arıyor"><path d="M128 14h58q12 0 12 12v38q0 12-12 12h-32l-16 17 1-17h-11q-12 0-12-12V26q0-12 12-12z" fill="#fff"/><text x="157" y="63" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="46" fill="#141a33">?</text>${stick(80,0,0)}${stick(276,1,1)}<path d="M336 40h36q12 0 12 12v44q0 12-12 12h-40l-18 10 6-18V52q0-12 16-12z" fill="#ffd23e"/><text x="352" y="92" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="44" fill="#141a33">K</text></svg>`;
+const one=(lit,m)=>`<svg viewBox="-70 -14 140 246" aria-hidden="true">${stick(0,lit,m)}</svg>`;
+const chip=(a,v,on,t)=>`<button data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+const bar=()=>`<div class="score"><span>${esc(S.names[0])} ${S.pts[0]} · ${esc(S.names[1])} ${S.pts[1]}</span><button data-a="end">Oyunu bitir</button></div>`;
+const V={
+home:()=>`<div class="stage">${hero()}</div>
+<div><h1>Yandın!</h1><p>Her soruya çekilen harfle başlayan bir cevap ver. Evet yok, hayır yok, ıılamak yok.</p></div>
+${S.on?`<button class="go" data-a="resume">Kaldığımız yerden devam (${S.pts[0]} – ${S.pts[1]})</button>`:''}
+<div class="row"><label>1. oyuncu<input id="n0" maxlength="14" placeholder="Adını yaz" value="${esc(S.names[0])}"></label><label>2. oyuncu<input id="n1" maxlength="14" placeholder="Adını yaz" value="${esc(S.names[1])}"></label></div>
+<button class="go" data-a="start">${S.on?'Yeni oyun başlat':'Oyuna başla'}</button>
+<fieldset><legend>Hangi harfler çıksın?</legend><div class="chips">${chip('lvl',0,!S.lvl,'Kolay harfler')+chip('lvl',1,!!S.lvl,'Bütün harfler')}</div></fieldset>
+<fieldset><legend>Cevap süresi</legend><div class="chips">${[[10,'10 sn'],[7,'7 sn'],[5,'5 sn'],[3,'3 sn'],[0,'Süresiz']].map(x=>chip('sec',x[0],S.sec===x[0],x[1])).join('')}</div></fieldset>
+<fieldset><legend>Kişi başı kaç tur?</legend><div class="chips">${[1,3,5,10].map(x=>chip('rounds',x,S.rounds===x,x)).join('')}</div></fieldset>
+<fieldset><legend>Ses</legend><div class="chips">${chip('snd',1,!!S.snd,'Açık')+chip('snd',0,!S.snd,'Kapalı')}</div></fieldset>
+<div><h2>Nasıl oynanır?</h2><ol class="how" style="margin-top:8px"><li>Telefon soruyu soranda durur. Soruyu sesli okur ya da kendi sorusunu sorar.</li><li>“Sordum” deyince kibrit yanmaya başlar. Cevap, kibrit bitmeden gelmeli.</li><li>Cevap uygunsa 1 puan ve yeni soru. Yanarsan sıra ötekine geçer, topladığın puan sende kalır.</li><li>Aynı cevabı iki kez vermek de yakar. ${MAX} doğru cevapta tur kendiliğinden biter.</li></ol></div>`,
+pass:()=>bar()+`<div class="mid pop">${one(0,0)}<div><h2>Telefonu ${esc(S.names[ask()])} alsın</h2><p style="margin-top:8px">Soruları ${esc(S.names[ask()])} soracak, ${esc(S.names[ans()])} cevaplayacak.</p></div><button class="go" data-a="draw">Harfi çek</button><p>Tur ${(S.t>>1)+1} / ${S.rounds}</p></div>`,
+show:()=>bar()+`<div class="mid"><p>${esc(S.names[ans()])}, cevapların bu harfle başlayacak</p><div class="pop"><div class="big letter">${S.L}</div></div>${S.L==='E'||S.L==='H'?`<p><b>Dikkat:</b> “${S.L==='E'?'evet':'hayır'}” ${S.L} ile başlasa da yakar.</p>`:''}<button class="go" data-a="play">Başla</button><button class="link" data-a="redraw">Başka harf çek</button></div>`,
+play:()=>bar()+`<div class="head"><div class="big">${S.L}</div><div><div class="big n" style="color:inherit">${S.k}</div><span>doğru cevap: ${esc(S.names[ans()])}</span></div></div>
+<div class="q"><p>${esc(S.q)}</p>${S.trap?'<small>Tuzak soru: evet ya da hayır dedirtmeye çalış.</small>':''}</div>`+
+(S.ph==='ask'?`<button class="go" data-a="asked">Sordum, kibriti yak</button><div class="row"><button data-a="swap">Başka soru</button><button data-a="late" ${S.k?'':'style="visibility:hidden"'}>Son cevap yanlıştı</button></div>`
+:`${S.sec?`<div class="match" id="m"><i class="c"></i><i class="w"></i><svg viewBox="-34 -76 68 80" aria-hidden="true">${flame}</svg></div>`:''}<button class="go" data-a="ok">Geçti, +1 puan</button><div class="row">${['Yanlış cevap','Evet / hayır dedi','Iıladı','Aynı cevap'].map((w,i)=>`<button class="bad" data-a="burn" data-v="${i}">${w}</button>`).join('')}</div>${S.sec?'':'<button class="link" data-a="swap">Başka soru</button>'}`),
+burn:()=>bar()+`<div class="mid pop">${one(S.why!=='max',S.why!=='max')}<div><h1>${esc(S.names[ans()])}${S.why==='max'?' yanmadı!':' yandı!'}</h1><p style="margin-top:8px">${{0:'Cevap harfe ya da soruya uymadı.',1:'Yasak kelime çıktı: evet ya da hayır.',2:'Iıladı, takıldı.',3:'Aynı cevabı ikinci kez verdi.',time:'Kibrit bitti, cevap gelmedi.',max:MAX+' cevabın hepsi doğru.'}[S.why]}</p></div><p class="big" style="font-size:34px">+${S.k} puan</p><button class="go" data-a="next">${S.t+1>=S.rounds*2?'Sonucu gör':'Sıradaki tur'}</button>${S.why==='max'?'':`<button class="link" data-a="save">Karar yanlıştı, cevabı say ve devam et</button>`}</div>`,
+final(){const[a,b]=S.pts;return`<div class="stage">${hero()}</div><div class="mid pop"><h1>${a===b?'Berabere!':esc(S.names[a>b?0:1])+' kazandı!'}</h1><div class="win">${[0,1].map(i=>`<div class="${S.pts[i]>S.pts[1-i]?'lead':''}">${esc(S.names[i])}<div class="big">${S.pts[i]}</div>puan</div>`).join('')}</div>${a===b?'<button class="go" data-a="extra">Uzatma turu oyna</button>':''}<button class="${a===b?'':'go'}" data-a="start">Rövanş</button><button data-a="home">Ayarlara dön</button></div>`}
+};
+let end=0,raf=0,tick=0,lock=0;
+const loop=()=>{const m=document.getElementById('m');if(!m||S.v!=='play'||S.ph!=='ans')return;const l=(end-Date.now())/1000;
+ if(l<=0){S.why='time';burnt();return go()}
+ const p=Math.min(100,l/S.sec*100)+'%';m.children[1].style.width=p;m.children[2].style.left=p;
+ const c=Math.ceil(l);if(c<tick){tick=c;if(c<=3)beep(700,.07)}raf=requestAnimationFrame(loop)};
+const burnt=()=>{S.v='burn';lock=Date.now()+600;beep(330,.6,'sawtooth',70)};
+const draw=()=>{cancelAnimationFrame(raf);document.body.className=S.v==='burn'&&S.why!=='max'?'burn':'';app.innerHTML=V[S.v]();if(S.v==='play'&&S.ph==='ans'&&S.sec)loop();save()};
+const go=()=>{draw();scrollTo(0,0)};
+const pass=()=>{S.k++;if(S.k>=MAX){S.why='max';S.v='burn'}else{S.v='play';newQ()}beep(660,.12,'triangle',990)};
+const A={
+lvl(v){S.lvl=+v},sec(v){S.sec=+v},rounds(v){S.rounds=+v},snd(v){S.snd=+v},
+start(){S.names=S.names.map((n,i)=>n.trim()||(i+1)+'. oyuncu');S.pts=[0,0];S.t=0;S.k=0;S.on=1;S.first=Math.random()*2|0;S.v='pass'},
+resume(){S.v='pass'},home(){S.v='home'},
+draw(){S.k=0;draw1();S.v='show';beep(400,.2,'triangle',800)},redraw(){draw1()},
+play(){newQ();S.v='play'},swap(){newQ()},
+asked(){S.ph='ans';end=Date.now()+S.sec*1000;tick=S.sec+1;beep(500,.06,'triangle')},
+ok(){pass()},burn(v){S.why=v;burnt()},late(){S.k--;S.why='0';burnt()},
+save(){pass()},
+next(){S.pts[ans()]+=S.k;S.k=0;S.t++;if(S.t>=S.rounds*2){S.on=0;S.v='final'}else S.v='pass'},
+extra(){S.rounds++;S.on=1;S.v='pass'},
+end(){if(S.v==='burn'||S.v==='play')S.pts[ans()]+=S.k;S.k=0;S.on=0;S.v='final'}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||Date.now()<lock)return;const v=S.v,a=b.dataset.a;
+ A[a](b.dataset.v);if(['play','show'].includes(S.v))lock=Math.max(lock,Date.now()+300); // çift dokunma koruması
+ if(S.v!==v)go();else{draw();app.querySelector(`[data-a="${a}"]${b.dataset.v?`[data-v="${b.dataset.v}"]`:''}`)?.focus({preventScroll:true})}});
+app.addEventListener('input',e=>{const m=/^n([01])$/.exec(e.target.id);if(m){S.names[+m[1]]=e.target.value;save()}});
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+const start=d=>{Object.assign(S,load(),d&&d.v?d:{});if(!V[S.v])S.v='home';if(S.v==='play'&&S.sec)S.ph='ask';draw()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
